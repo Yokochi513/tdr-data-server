@@ -1,0 +1,12 @@
+[Unit]
+Description=TDR wait-time collector (one-shot)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/tdr-data-server
+ExecStart=/opt/tdr-data-server/.venv/bin/python -m app.collector
+# 必要に応じて実行ユーザを指定してください（例: pi）。
+# User=pi
+# Group=pi

@@ -1,0 +1,13 @@
+[Unit]
+Description=Run TDR collector every 5 minutes
+
+[Timer]
+# 起動5分後に初回実行し、以後5分間隔で実行する。
+OnBootSec=5min
+OnUnitActiveSec=5min
+# 起動時にタイマー実行を逃していた場合は即実行する。
+Persistent=true
+Unit=tdr-collector.service
+
+[Install]
+WantedBy=timers.target

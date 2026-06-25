@@ -1,0 +1,17 @@
+[Unit]
+Description=TDR Data Server (FastAPI)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/tdr-data-server
+ExecStart=/opt/tdr-data-server/.venv/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=5
+# 必要に応じて実行ユーザを指定してください（例: pi）。
+# User=pi
+# Group=pi
+
+[Install]
+WantedBy=multi-user.target
