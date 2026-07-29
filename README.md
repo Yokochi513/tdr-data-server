@@ -34,14 +34,34 @@ tdr-data-server/
 
 ## セットアップ手順
 
-### 1. ソースを配置
+### 1. ソースを配置（GitHub からクローン）
+
+`/opt` 配下は通常 root 所有のため、先にディレクトリを作って所有者を自分に変えてからクローンします。
 
 ```bash
+# git が無ければインストール
+sudo apt update && sudo apt install -y git
+
+# 配置先を用意して所有者を自分に変更
 sudo mkdir -p /opt/tdr-data-server
 sudo chown "$USER":"$USER" /opt/tdr-data-server
-# このリポジトリの中身を /opt/tdr-data-server に配置する
-# 例: git clone ... /opt/tdr-data-server  もしくは rsync で同期
+
+# リポジトリの中身を /opt/tdr-data-server に直接クローン（末尾の "." がポイント）
+git clone https://github.com/<ユーザ名>/tdr-data-server.git /opt/tdr-data-server
+
 cd /opt/tdr-data-server
+```
+
+> `<ユーザ名>` は実際の GitHub アカウント名に置き換えてください。
+> プライベートリポジトリの場合は SSH URL（`git@github.com:<ユーザ名>/tdr-data-server.git`）か Personal Access Token を使用します。
+
+更新時は配置先で `git pull` するだけです。
+
+```bash
+cd /opt/tdr-data-server
+git pull
+# サービスを再起動して反映
+sudo systemctl restart tdr-api.service
 ```
 
 ### 2. venv 作成
